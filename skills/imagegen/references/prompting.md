@@ -16,7 +16,7 @@ Dense labels, legends, axes, and footnotes need readable spacing. Use supplied l
 
 For localization, map source strings to replacements. Preserve imagery, layout, typography, spacing, and hierarchy, allowing reflow only where replacements require it.
 
-## Layout
+## Asset types
 
 | Asset | Resolve in the brief |
 | --- | --- |

@@ -15,39 +15,33 @@ This skill produces bitmaps, including mockups and logo concepts. Use native cod
 
 Write a self-contained brief for each image or variant, including the subject and any specified style, composition, intended use, exact text, and constraints. Preserve detailed prompts; augment generic prompts only with context-supported framing or intended-use cues.
 
-For input-guided work, open every input with `Read`, then attach its local file with a repeated `--input` flag in brief order (`Image 1: edit target; Image 2: style reference`). Separate **change** from **preserve**; reference-only inputs guide a new image rather than becoming edit targets. Reading an image does not attach it to the helper; ask for a local file when a required conversation image has none.
+For input-guided work, open every input with `Read`, then attach its local file with a repeated `--input` flag in brief order (`Image 1: edit target; Image 2: style reference`). Separate **change** from **preserve**; reference-only inputs guide a new image rather than becoming edit targets. Only `--input` files reach the helper, so ask for a local file when a required conversation image has none.
 
 Load all applicable references before finalizing the brief:
 
-- [Prompting](references/prompting.md): photography/products, text/layouts, illustrations, game assets, or edits and references.
+- [Prompting](references/prompting.md): photography and products, exact text, asset types (mockups, infographics, charts, ads, logos, illustrations), game assets, or edits and references.
 - [Transparency](references/transparency.md): transparent backgrounds and alpha validation.
 
 Proceed per image when its brief is self-contained and its required inputs are readable. Ask only for missing inputs or facts that block correctness; leave unspecified creative choices open.
 
 ## 2. Render
 
-Before the first render, use `Bash` to read the helper's options:
+Before the first render, read the helper's usage, the source of truth for its flags and limits:
 
 ```bash
 node <skill-directory>/scripts/imagegen.mjs --help
 ```
 
-Honor a requested model if supported; report unsupported requests without substituting. When no model is specified, choose:
+Use a requested model when the helper supports it; when it does not, report that and let the user pick a supported one. Otherwise choose by the brief, since both models generate and edit:
 
-- **Flare** (`gpt-image-2.6-flare`): generation and editing for fast iteration, everyday images, concepts, and variants.
-- **Sunburst** (`gpt-image-2.6-sunburst`): generation and editing for detailed visual work; prefer it when detail or editing precision matters most.
+- **Flare** (`gpt-image-2.6-flare`): fast iteration, everyday images, concepts, and variants.
+- **Sunburst** (`gpt-image-2.6-sunburst`): detailed visual work, or when editing precision matters most.
 
-Both models support generation and editing; choose by the brief, not attachment presence. Use only the helper's supported controls; express output requirements in the prompt and pass the selected model:
+The helper's only controls are model, prompt, and inputs; express size, quality, and background requirements in the prompt.
 
-```bash
-node <skill-directory>/scripts/imagegen.mjs \
-  --model <selected-model> \
-  --prompt "<complete brief>"
-```
+Run one helper call per image through `Bash`, with a timeout of at least 180 seconds.
 
-Run one helper call per image through `Bash`, allowing at least 180 seconds. Use `--prompt-file` for long briefs.
-
-On helper errors, report the error and any request ID rather than switching models or runners. For authentication failures, relay the error's hint: the user starts `codex` once to refresh an expired token, or runs `codex login` and signs in with ChatGPT. Stop on quota or moderation errors.
+The helper already retries transient failures. On a helper error, stay on the selected model and this helper: report the error verbatim, with its request ID and login hint. Quota and moderation errors end the run.
 
 Proceed to inspection only when the helper returns an output path whose image can be opened.
 
@@ -57,7 +51,7 @@ Open every output with `Read` and check the full brief and applicable reference 
 
 For a failed requirement, attach the output as the edit target and rerun with a targeted correction plus the complete brief. Relabel inputs to match the new attachment order, retain needed references, and compare with originals for drift.
 
-Per image, stop refining when all verifiable requirements pass or the same requirement fails in two consecutive inspected outputs. Report persistent defects and unverified checks as limitations; missing inspection tools are not a reason to rerender. Helper errors are not inspected attempts.
+Per image, stop refining when all verifiable requirements pass or the same requirement fails in two consecutive inspected outputs. Only inspected outputs count toward that bound. Report persistent defects, and checks you lack the tooling to verify, as limitations.
 
 ## 4. Deliver
 
