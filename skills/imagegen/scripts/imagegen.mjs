@@ -208,11 +208,11 @@ async function main() {
     headers: {
       Authorization: `Bearer ${token}`,
       "chatgpt-account-id": accountIdFromToken(token),
-      originator: "pi",
+      originator: "imagegen-skill",
       accept: "application/json",
       "content-type": "application/json",
       "x-codex-image-turn-id": randomUUID(),
-      "user-agent": `pi-imagegen-skill (${process.platform}; ${process.arch})`,
+      "user-agent": `imagegen-skill (${process.platform}; ${process.arch})`,
     },
     redirect: "error",
     body: JSON.stringify(requestBody),

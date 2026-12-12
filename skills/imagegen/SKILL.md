@@ -35,7 +35,7 @@ node <skill-directory>/scripts/imagegen.mjs --help
 Use a requested model when the helper supports it; when it does not, report that and let the user pick a supported one. Otherwise choose by the brief, since both models generate and edit:
 
 - **Flare** (`gpt-image-2.6-flare`): fast iteration, everyday images, concepts, and variants.
-- **Sunburst** (`gpt-image-2.6-sunburst`): detailed visual work, or when editing precision matters most.
+- **Sunburst** (`gpt-image-2.6-sunburst`): detailed compositions, or edits where precision and consistency across refinements matter most.
 
 The helper's only controls are model, prompt, and inputs; express size, quality, and background requirements in the prompt.
 
