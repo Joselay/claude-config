@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const IMAGE_MODELS = ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst"];
 const AUTH_PATH = join(process.env.CODEX_HOME || join(homedir(), ".codex"), "auth.json");
-const OUTPUT_DIR = join(homedir(), ".claude", "imagegen", "generated_images");
+const OUTPUT_DIR = join(homedir(), "Pictures", "imagegen");
 const IMAGES_URL = "https://chatgpt.com/backend-api/codex/images";
 const LOGIN_HINT = "run `codex login`";
 const MAX_EDIT_IMAGES = 5;
@@ -28,7 +28,7 @@ Requests send the model, prompt, any input images, and explicit auto settings
 for background, quality, and size. Describe the desired output in the prompt.
 Auth reads the Codex CLI ChatGPT login at $CODEX_HOME/auth.json
 (default: ~/.codex/auth.json); API keys are not supported.
-The image is saved with a unique name under ~/.claude/imagegen/generated_images/
+The image is saved with a unique name under ~/Pictures/imagegen/
 and the path is printed.`);
 }
 
