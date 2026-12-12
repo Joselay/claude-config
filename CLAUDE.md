@@ -1,2 +1,2 @@
 - Never write comments or docstrings in code.
-- Be extremely concise. Sacrifice grammar for the sake of concision.
+- Be extremely concise.
