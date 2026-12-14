@@ -50,7 +50,6 @@
       }
     ]
   },
-  "disableRemoteControl": true,
   "disableWorkflows": true,
   "enableArtifact": false,
   "statusLine": {
