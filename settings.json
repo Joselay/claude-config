@@ -54,11 +54,11 @@
     ]
   },
   "disableWorkflows": true,
-  "enableArtifact": false,
+  "disableRemoteControl": true,
+  "disableArtifact": true,
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0
+    "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
     "mattpocock-skills@mattpocock": true
@@ -85,12 +85,10 @@
     }
   },
   "voice": {
-    "enabled": true,
-    "mode": "hold"
+    "enabled": true
   },
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "custom:nightowl",
-  "switchModelsOnFlag": true,
-  "voiceEnabled": true
+  "switchModelsOnFlag": true
 }
