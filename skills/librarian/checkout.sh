@@ -20,7 +20,7 @@ Everything else goes to stderr.
 <repo> forms:
   owner/repo
   github.com/owner/repo
-  https://github.com/owner/repo            (deep links to tree/blob/pull/... work)
+  https://github.com/owner/repo            (deep links work; their ref is ignored)
   git@github.com:owner/repo.git
 
 Options:
@@ -84,6 +84,16 @@ list_checkouts() {
   done | sort -rn
 }
 
+has_local_changes() {
+  local tree
+  while IFS= read -r tree; do
+    if [[ -n "$(git -C "$tree" status --porcelain 2>/dev/null)" ]]; then
+      return 0
+    fi
+  done < <(git -C "$1" worktree list --porcelain | sed -n 's/^worktree //p')
+  return 1
+}
+
 prune_checkouts() {
   local days="$1"
   cached_git_dirs | while IFS= read -r git_dir; do
@@ -91,7 +101,7 @@ prune_checkouts() {
     if (( $(idle_days "$git_dir") <= days )); then
       continue
     fi
-    if [[ -n "$(git -C "$path" status --porcelain 2>/dev/null)" ]]; then
+    if has_local_changes "$path"; then
       echo "kept (local changes): $path" >&2
       continue
     fi
@@ -210,11 +220,8 @@ while [[ $# -gt 0 ]]; do
       ref="$2"
       shift 2
       ;;
-    --refresh|--force-update)
+    --refresh)
       refresh=1
-      shift
-      ;;
-    --path-only)
       shift
       ;;
     --list)
