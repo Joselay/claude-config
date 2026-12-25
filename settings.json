@@ -26,7 +26,6 @@
       "CronList"
     ]
   },
-  "model": "opus",
   "disableClaudeAiConnectors": true,
   "disableBundledSkills": true,
   "hooks": {
@@ -53,8 +52,8 @@
       }
     ]
   },
-  "disableWorkflows": true,
   "disableRemoteControl": true,
+  "disableWorkflows": true,
   "disableArtifact": true,
   "statusLine": {
     "type": "command",
