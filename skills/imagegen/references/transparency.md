@@ -1,28 +1,22 @@
 # Transparency
 
-Keep transparency in every render and refinement brief; verify actual alpha before delivery.
-
 ## Brief
 
-Adapt these requirements to the subject, including any translucent materials or requested shadows:
+Adapt this to the subject and keep it in every refinement:
 
 ```text
 Isolate the complete subject on a transparent background with an alpha channel
 and generous transparent padding. Keep solid regions opaque, open spaces
-transparent, and fine edges clean. Preserve requested translucent materials
-and shadows; leave all other background regions fully transparent.
-Keep edges free of halos and stray pixels; include only requested text.
+transparent, and fine edges clean, without halos or stray pixels.
 ```
 
-For extraction, specify the identity, geometry, colors, and label text to preserve.
+Name any translucent materials or shadows to keep. When extracting a subject from an input, list its identity, geometry, colors, and label text as invariants.
 
 ## Acceptance
 
-Perform both checks on every candidate selected for transparent delivery:
+Both checks are requirements in the inspect step:
 
-1. **Alpha:** inspect channel values with an available image tool. Verify fully transparent background pixels, transparent corners where empty, and appropriate subject opacity. Channel presence alone is insufficient.
-2. **Edges:** use the main loop's visual inspection to check the complete silhouette, open spaces, fine edges, halos, and speckles. If needed, inspect copies composited over contrasting light and dark backgrounds while preserving the original.
+1. **Alpha:** read the channel values with image tooling. Empty background and corners are fully transparent, and solid parts of the subject are opaque. An alpha channel can exist and still be fully opaque, and a painted checkerboard fails.
+2. **Edges:** composite copies over a light and a dark background, then check the silhouette, open spaces, and fine edges for halos and speckles.
 
-Pass only when alpha values and visible edges satisfy the brief. A painted checkerboard or solid backdrop fails. If channel inspection is unavailable, mark transparency unverified rather than treating the image as passed.
-
-Return defects to the main loop under its retry bound. Keep extraction generative through the helper rather than substituting local background removal.
+Without tooling to read channel values, report transparency as unverified.
